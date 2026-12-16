@@ -1,0 +1,160 @@
+.er-diagram {
+  margin: 0.5em 0 1em;
+}
+
+.er-canvas {
+  overflow-x: auto;
+  text-align: center;
+}
+
+.er-canvas svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.er-errors {
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+  margin: 0.3em 0;
+}
+
+.er-schema {
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+  margin-top: 0.8em;
+  padding: 0.6em 0.9em;
+  border-left: 3px solid var(--interactive-accent);
+  background: var(--background-secondary);
+}
+
+.er-schema-title {
+  font-family: var(--font-interface);
+  font-weight: 600;
+  margin-bottom: 0.4em;
+}
+
+.er-schema-table {
+  font-weight: 600;
+}
+
+.er-pk {
+  text-decoration: underline;
+}
+
+.er-fk {
+  font-style: italic;
+}
+
+.er-schema-legend,
+.er-schema-fks {
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  margin-top: 0.4em;
+}
+
+.er-toolbar {
+  display: flex;
+  gap: 0.4em;
+  justify-content: flex-end;
+  margin-top: 0.4em;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.er-figure,
+.er-schema {
+  position: relative;
+}
+
+.er-figure + .er-figure {
+  margin-top: 1.2em;
+}
+
+.er-figure:hover .er-toolbar,
+.er-schema:hover .er-toolbar {
+  opacity: 1;
+}
+
+.er-toolbar button {
+  font-size: var(--font-ui-smaller);
+  padding: 2px 8px;
+  height: auto;
+}
+
+@media print {
+  .er-toolbar {
+    display: none;
+  }
+  /* SQL boxes scroll in the app; in PDFs they must show everything */
+  .er-sql pre {
+    max-height: none;
+    overflow: visible;
+    white-space: pre-wrap;
+  }
+  .er-schema {
+    background: none;
+  }
+}
+
+/* ---- hover highlight ---- */
+.er-svg [data-er-ids] {
+  transition: opacity 0.12s ease;
+}
+
+.er-svg.er-hovering [data-er-ids] {
+  opacity: 0.18;
+}
+
+.er-svg.er-hovering .er-hl {
+  opacity: 1;
+}
+
+.er-svg .er-node {
+  cursor: default;
+}
+
+/* ---- SQL ---- */
+.er-sql {
+  position: relative;
+  margin-top: 0.8em;
+}
+
+.er-sql pre {
+  max-height: 28em;
+  overflow: auto;
+}
+
+.er-sql:hover .er-toolbar {
+  opacity: 1;
+}
+
+.er-import-sql {
+  width: 100%;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+  resize: vertical;
+  margin-bottom: 0.6em;
+}
+
+/* ---- live preview panel ---- */
+.er-preview {
+  padding: 0.6em 0.8em;
+}
+
+.er-preview-status {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  margin-bottom: 0.4em;
+}
+
+.er-preview-hint {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  margin-top: 2em;
+  text-align: center;
+}
+
+.er-preview .er-canvas svg {
+  max-width: 100%;
+}

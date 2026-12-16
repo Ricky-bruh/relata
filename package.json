@@ -1,0 +1,40 @@
+{
+  "name": "relata",
+  "version": "1.0.0",
+  "description": "Draw Chen-notation E-R diagrams with (min,max) cardinalities from text, with live preview, relational schema, SQL export and import.",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc && node esbuild.config.mjs production",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:smoke": "npm run build && node tests/smoke/run.cjs"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "er-diagram",
+    "chen-notation",
+    "database",
+    "sql"
+  ],
+  "author": "Ricky-bruh",
+  "license": "MIT",
+  "devDependencies": {
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.13",
+    "@types/node": "^26.6.12",
+    "@xmldom/xmldom": "^0.9.12",
+    "builtin-modules": "^5.5.0",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "obsidian": "^1.16.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ricky-bruh/relata.git"
+  },
+  "homepage": "https://github.com/Ricky-bruh/relata#readme"
+}

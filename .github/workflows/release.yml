@@ -1,10 +1,13 @@
-# Push a tag that matches manifest.json's version (e.g. 1.0.0) to publish a release
-# with the three files Obsidian needs: main.js, manifest.json, styles.css.
+# Publishes a release whenever manifest.json on main has a version that isn't released yet.
+# The release (and its tag, e.g. 1.0.0) carries the three files Obsidian needs:
+# main.js, manifest.json, styles.css. It can also be started by hand from the Actions tab.
 name: Release
 
 on:
   push:
-    tags: ["*"]
+    branches: [main]
+    paths: [manifest.json]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -18,13 +21,32 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - run: node tests/smoke/run.cjs
-      - name: Check the tag matches manifest.json
-        run: test "$(node -p "require('./manifest.json').version")" = "${GITHUB_REF_NAME}"
-      - name: Create release
+      - name: Read the version
+        id: version
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" main.js manifest.json styles.css --title "Relata $GITHUB_REF_NAME" --generate-notes
+        run: |
+          v=$(node -p "require('./manifest.json').version")
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if gh release view "$v" >/dev/null 2>&1; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Check package.json and versions.json agree
+        if: steps.version.outputs.exists == 'false'
+        run: |
+          v=${{ steps.version.outputs.version }}
+          test "$(node -p "require('./package.json').version")" = "$v"
+          node -e "if(!require('./versions.json')['$v']) { console.error('versions.json has no entry for $v'); process.exit(1) }"
+      - if: steps.version.outputs.exists == 'false'
+        run: npm ci
+      - if: steps.version.outputs.exists == 'false'
+        run: npm test
+      - if: steps.version.outputs.exists == 'false'
+        run: npm run build
+      - if: steps.version.outputs.exists == 'false'
+        run: node tests/smoke/run.cjs
+      - name: Create release
+        if: steps.version.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=${{ steps.version.outputs.version }}
+          gh release create "$v" main.js manifest.json styles.css --target "$GITHUB_SHA" --title "Relata $v" --generate-notes

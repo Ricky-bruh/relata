@@ -186,7 +186,7 @@ relata/
 ├── vitest.config.ts
 ├── versions.json        # plugin version -> minimum Obsidian version
 ├── LICENSE
-├── .github/workflows/   # tests on every push; a release on every tag
+├── .github/workflows/   # tests on every push; a release for every new version
 ├── docs/                # README screenshots
 ├── styles.css
 ├── README.md
@@ -215,13 +215,7 @@ relata/
 
 ## Releasing
 
-Bump `version` in `manifest.json` and `package.json`, add it to `versions.json`, commit, then push a tag with the same number:
-
-```
-git tag 1.0.1 && git push origin 1.0.1
-```
-
-The **Release** workflow runs the tests, builds `main.js` and publishes a GitHub release with the three files Obsidian needs.
+Bump `version` in `manifest.json` and `package.json`, add it to `versions.json`, and push to `main`. The **Release** workflow runs the tests, builds `main.js` and publishes a GitHub release (and tag) for that version with the three files Obsidian needs. It skips versions that are already released, and can also be run by hand from the **Actions** tab.
 
 ## License
 

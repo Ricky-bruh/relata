@@ -38,8 +38,8 @@ export default class ErDiagramsPlugin extends Plugin {
 
     // ---- live preview ----
     this.registerView(VIEW_TYPE_ER_PREVIEW, (leaf) => new ErPreviewView(leaf, this));
-    this.addRibbonIcon("network", "Open Relata live preview", () => this.openPreview());
-    this.addCommand({ id: "open-live-preview", name: "Open live preview", callback: () => this.openPreview() });
+    this.addRibbonIcon("network", "Open Relata live preview", () => void this.openPreview());
+    this.addCommand({ id: "open-live-preview", name: "Open live preview", callback: () => void this.openPreview() });
     this.registerEditorExtension(EditorView.updateListener.of((u) => {
       if (u.docChanged || u.selectionSet) this.refreshPreview();
     }));
@@ -75,7 +75,7 @@ export default class ErDiagramsPlugin extends Plugin {
         if (!block) return false;
         if (!checking) {
           const sql = sqlFor(deriveSchema(parse(block.source, blockDefaults(this.settings))), this.settings);
-          navigator.clipboard.writeText(sql).then(() => new Notice("CREATE TABLE statements copied"));
+          void navigator.clipboard.writeText(sql).then(() => new Notice("CREATE TABLE statements copied"));
         }
         return true;
       },
@@ -100,11 +100,11 @@ export default class ErDiagramsPlugin extends Plugin {
 
   async openPreview() {
     const existing = this.app.workspace.getLeavesOfType(VIEW_TYPE_ER_PREVIEW)[0];
-    if (existing) { this.app.workspace.revealLeaf(existing); return; }
+    if (existing) { await this.app.workspace.revealLeaf(existing); return; }
     const leaf: WorkspaceLeaf | null = this.app.workspace.getRightLeaf(false);
     if (!leaf) return;
     await leaf.setViewState({ type: VIEW_TYPE_ER_PREVIEW, active: true });
-    this.app.workspace.revealLeaf(leaf);
+    await this.app.workspace.revealLeaf(leaf);
   }
 
   private previewViews(): ErPreviewView[] {
@@ -125,7 +125,7 @@ export default class ErDiagramsPlugin extends Plugin {
   // ---- settings ----
 
   async loadSettings() {
-    this.settings = { ...DEFAULT_SETTINGS, ...(await this.loadData()) };
+    this.settings = { ...DEFAULT_SETTINGS, ...((await this.loadData()) as Partial<ErSettings> | null) };
   }
 
   async saveSettings() {

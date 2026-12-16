@@ -13,6 +13,8 @@ P.createSpan = function (o) { return this.createEl("span", o); };
 P.setText = function (t) { this.textContent = t; }; P.addClass = function (c) { this.classList.add(c); };
 P.appendText = function (t) { this.appendChild(document.createTextNode(t)); }; P.empty = function () { this.innerHTML = ""; };
 P.setAttr = function (k, v) { this.setAttribute(k, v); };
+globalThis.activeDocument = document;
+globalThis.createEl = (tag, o) => document.body.createEl(tag, o);
 globalThis.createDiv = (o) => { const e = document.createElement("div"); if (o?.cls) e.className = o.cls; return e; };
 
 // Load the built main.js with Obsidian's API replaced by small stubs

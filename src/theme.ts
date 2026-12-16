@@ -56,6 +56,7 @@ export function pick(theme: "auto" | "dark" | "light", forExport: boolean): Pale
   if (theme === "dark") return DARK;
   if (theme === "light") return LIGHT;
   if (!forExport) return OBSIDIAN;
-  const dark = typeof document !== "undefined" && document.body.classList.contains("theme-dark");
+  const doc = typeof activeDocument !== "undefined" ? activeDocument : typeof document !== "undefined" ? document : undefined;
+  const dark = !!doc && doc.body.classList.contains("theme-dark");
   return dark ? DARK : LIGHT;
 }

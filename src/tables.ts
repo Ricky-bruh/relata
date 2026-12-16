@@ -97,8 +97,8 @@ function hitsCard(a: Pt, b: Pt, c: Card) {
 
 function place(cards: Card[], cells: number[], cols: number): Grid {
   const rows = Math.floor(Math.max(...cells, 0) / cols) + 1;
-  const colW = new Array(cols).fill(0);
-  const rowH = new Array(rows).fill(0);
+  const colW = new Array<number>(cols).fill(0);
+  const rowH = new Array<number>(rows).fill(0);
   cards.forEach((c, i) => {
     c.col = cells[i] % cols; c.row = Math.floor(cells[i] / cols);
     colW[c.col] = Math.max(colW[c.col], c.w);
@@ -261,7 +261,7 @@ function routeAll(links: Link[], cards: Card[], g: Grid): { routes: Route[]; cos
     const d = (l: Link) => Math.abs(cards[l.from].col - cards[l.to].col) + Math.abs(cards[l.from].row - cards[l.to].row);
     return d(links[a]) - d(links[b]);
   });
-  const routes: Route[] = new Array(links.length);
+  const routes: Route[] = new Array<Route>(links.length);
   for (const i of order) routes[i] = r.route(links[i]);
   return { routes, cost: r.total };
 }
@@ -307,7 +307,7 @@ export function renderTables(s: Schema, p: Palette): string {
     const cellsN = cols * Math.ceil(n / cols) + (n % cols === 0 ? 0 : 0);
     const slots = Array.from({ length: cellsN }, (_, i) => (i < n ? i : -1)); // slot -> card
     const evalSlots = () => {
-      const perm = new Array(n);
+      const perm = new Array<number>(n);
       slots.forEach((c, cell) => { if (c >= 0) perm[c] = cell; });
       return routeAll(links, cards, place(cards, perm, cols)).cost;
     };
@@ -324,7 +324,7 @@ export function renderTables(s: Schema, p: Palette): string {
         }
       if (!improved) break;
     }
-    const perm = new Array(n);
+    const perm = new Array<number>(n);
     slots.forEach((c, cell) => { if (c >= 0) perm[c] = cell; });
     grid = place(cards, perm, cols);
   } else {

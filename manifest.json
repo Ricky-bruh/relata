@@ -1,8 +1,8 @@
 {
   "id": "relata",
   "name": "Relata",
-  "version": "1.0.0",
-  "minAppVersion": "1.4.0",
+  "version": "1.0.1",
+  "minAppVersion": "1.5.7",
   "description": "Draw Chen-notation E-R diagrams with (min,max) cardinalities from text, with live preview, relational schema, SQL export and import.",
   "author": "Ricky-bruh",
   "authorUrl": "https://github.com/Ricky-bruh",

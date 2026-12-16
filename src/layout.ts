@@ -380,8 +380,8 @@ function forceLayout(d: Diagram, entityBox: Map<string, Box>, rels: RelInfo[]) {
   const run = (ITER: number) => {
     for (let it = 0; it < ITER; it++) {
       const temp = 30 * (1 - it / ITER) + 0.5;
-      const dx = new Array(nodes.length).fill(0);
-      const dy = new Array(nodes.length).fill(0);
+      const dx = new Array<number>(nodes.length).fill(0);
+      const dy = new Array<number>(nodes.length).fill(0);
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           let vx = nodes[j].b.cx - nodes[i].b.cx;

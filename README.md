@@ -170,6 +170,7 @@ npm install
 npm run build        # type-checks and writes main.js
 npm run dev          # rebuilds on change
 npm test             # 111 automated tests (vitest)
+npm run lint         # Obsidian's official lint rules (eslint-plugin-obsidianmd)
 npm run test:smoke   # builds, then runs main.js against a stub of Obsidian's API
 ```
 

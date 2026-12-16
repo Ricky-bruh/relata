@@ -38,6 +38,8 @@ jobs:
       - if: steps.version.outputs.exists == 'false'
         run: npm ci
       - if: steps.version.outputs.exists == 'false'
+        run: npm run lint
+      - if: steps.version.outputs.exists == 'false'
         run: npm test
       - if: steps.version.outputs.exists == 'false'
         run: npm run build

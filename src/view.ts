@@ -53,7 +53,7 @@ export function renderErBlock(src: string, el: HTMLElement, ctx: RenderContext) 
 function figure(root: HTMLElement, svgText: string, exportSvg: () => string, name: string, ctx: RenderContext, sql: () => string) {
   const fig = root.createDiv({ cls: "er-figure" });
   const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
-  const svg = document.importNode(doc.documentElement, true) as unknown as SVGElement;
+  const svg = activeDocument.importNode(doc.documentElement, true) as unknown as SVGElement;
   fig.createDiv({ cls: "er-canvas" }).appendChild(svg);
   if (ctx.settings.hover) attachHover(svg);
   if (!ctx.settings.toolbar) return;
@@ -128,7 +128,7 @@ function renderSql(root: HTMLElement, sql: string, ctx: RenderContext) {
 function button(parent: HTMLElement, label: string, onClick: () => Promise<void>) {
   const b = parent.createEl("button", { text: label });
   b.addEventListener("click", () => {
-    onClick().catch((e) => new Notice(`Relata: ${e?.message ?? e}`));
+    onClick().catch((e: unknown) => new Notice(`Relata: ${e instanceof Error ? e.message : String(e)}`));
   });
 }
 
@@ -137,14 +137,17 @@ function svgToPng(svg: string, scale: number): Promise<ArrayBuffer> {
     const img = new Image();
     const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
     img.onload = () => {
-      const canvas = document.createElement("canvas");
+      const canvas = createEl("canvas");
       canvas.width = Math.ceil(img.width * scale);
       canvas.height = Math.ceil(img.height * scale);
       const g = canvas.getContext("2d")!;
       g.scale(scale, scale);
       g.drawImage(img, 0, 0);
       URL.revokeObjectURL(url);
-      canvas.toBlob((b) => (b ? b.arrayBuffer().then(resolve, reject) : reject(new Error("PNG export failed"))), "image/png");
+      canvas.toBlob((b) => {
+        if (b) void b.arrayBuffer().then(resolve, reject);
+        else reject(new Error("PNG export failed"));
+      }, "image/png");
     };
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Could not render SVG")); };
     img.src = url;
